@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TinyLlama Chat</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #0f172a;
+            color: white;
+            text-align: center;
+        }
+        .chat-box {
+            width: 50%;
+            margin: auto;
+            margin-top: 50px;
+        }
+        input {
+            width: 70%;
+            padding: 10px;
+        }
+        button {
+            padding: 10px;
+            background: #38bdf8;
+            border: none;
+        }
+        .response {
+            margin-top: 20px;
+            color: #22c55e;
+        }
+    </style>
+</head>
+<body>
+
+<div class="chat-box">
+    <h1>💬 TinyLlama Chat</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+        <input type="text" name="message" placeholder="Type your message..." required>
+        <button type="submit">Send</button>
+    </form>
+
+    {% if response %}
+        <div class="response">
+            <strong>Bot:</strong> {{ response }}
+        </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
